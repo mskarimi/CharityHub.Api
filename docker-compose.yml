@@ -17,8 +17,8 @@ services:
       retries: 2
       start_period: 5s
     
-    volumes:
-      - ./keys:/home/app/.aspnet/DataProtection-Keys:rw
+    # volumes:
+    #   - ./keys:/home/app/.aspnet/DataProtection-Keys:rw
     deploy:
       resources:
         limits:
