@@ -24,9 +24,9 @@ public sealed class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        builder.Services.AddDataProtection()
-            .PersistKeysToFileSystem(new DirectoryInfo("/home/app/.aspnet/DataProtection-Keys"))
-            .SetApplicationName("CharityHubApi");
+        // builder.Services.AddDataProtection()
+        //     .PersistKeysToFileSystem(new DirectoryInfo("/home/app/.aspnet/DataProtection-Keys"))
+        //     .SetApplicationName("CharityHubApi");
 
         // TODO: uncomment on production to prevent DDOS attacks
         // builder.Services.AddRateLimiter(options =>
