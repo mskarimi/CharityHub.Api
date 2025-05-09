@@ -18,18 +18,16 @@ using Microsoft.Extensions.FileProviders;
 
 using Serilog;
 
-
-
 public sealed class Program
 {
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
-        
+
         builder.Services.AddDataProtection()
             .PersistKeysToFileSystem(new DirectoryInfo("/home/app/.aspnet/DataProtection-Keys"))
             .SetApplicationName("CharityHubApi");
-        
+
         // TODO: uncomment on production to prevent DDOS attacks
         // builder.Services.AddRateLimiter(options =>
         // {
@@ -46,7 +44,7 @@ public sealed class Program
         //
         //     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
         // });
-        
+
         builder.Services.AddHttpClient();
         Log.Logger = new LoggerConfiguration()
             .ReadFrom.Configuration(builder.Configuration)
@@ -88,8 +86,9 @@ public sealed class Program
 
     private static void ConfigureSwagger(WebApplication app)
     {
-        var isDevMode = app.Environment.IsDevelopment();
-        if (isDevMode)
+        // TODO: remove following line on production
+        // var isDevMode = app.Environment.IsDevelopment();
+        if (true)
         {
             app.UseSwagger();
             var provider = app.Services.GetRequiredService<IApiVersionDescriptionProvider>();
@@ -109,7 +108,7 @@ public sealed class Program
     {
         // TODO: uncomment on production to prevent DDOS attacks
         // app.UseRateLimiter();
-        app.UseHttpsRedirection();
+        //app.UseHttpsRedirection();
         app.UseCors("CorsPolicy");
         app.UseOutputCache();
         app.UseRouting();
@@ -129,18 +128,16 @@ public sealed class Program
             ServeUnknownFileTypes = true,
             DefaultContentType = "application/octet-stream"
         });
-        
+
         app.Use(async (context, next) =>
         {
             var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
-            logger.LogInformation($"Request from IP: {context.Connection.RemoteIpAddress}, Path: {context.Request.Path}");
+            logger.LogInformation(
+                $"Request from IP: {context.Connection.RemoteIpAddress}, Path: {context.Request.Path}");
             await next();
         });
 
- 
- 
-        
+
         app.UseBaseResponseMiddleware();
-     
     }
 }
