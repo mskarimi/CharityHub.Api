@@ -95,7 +95,7 @@ public static class DependencyInjection
             options.AddPolicy("CorsPolicy", policy =>
             {
                 // The allowed origins will be resolved at runtime
-                policy.WithOrigins(allowedDomains)
+                policy.AllowAnyOrigin()
                     .AllowAnyHeader()
                     .AllowAnyMethod();
             });
