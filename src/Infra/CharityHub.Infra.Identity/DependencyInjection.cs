@@ -85,11 +85,6 @@ public static class DependencyInjection
         {
             options.AddPolicy("CanViewDonations", policy =>
                 policy.RequireRole("Admin", "Manager"));
-            
-            options.AddPolicy("Organization.Read", policy =>
-                policy.RequireClaim("scope", "organization.read"));
-            options.AddPolicy("Organization.Write", policy =>
-                policy.RequireClaim("scope", "organization.write"));
         });
     }
 } 
