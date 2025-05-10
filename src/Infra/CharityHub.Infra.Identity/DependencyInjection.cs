@@ -48,7 +48,7 @@ public static class DependencyInjection
             })
             .AddJwtBearer(options =>
             {
-                options.Authority = "https://localhost:5001"; 
+                options.Authority = configuration["OpenId:Authority"]; 
                 options.RequireHttpsMetadata = false;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
