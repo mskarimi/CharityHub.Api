@@ -26,7 +26,7 @@ public class DatabaseSeeder : ISeeder<CharityHubCommandDbContext>
 
     public async Task SeedAsync(CharityHubCommandDbContext context, CancellationToken cancellationToken = default)
     {
-        if (!await context.Users.AnyAsync(cancellationToken))
+        if (/*!await context.Users.AnyAsync(cancellationToken)*/ true)
         {
             _logger.LogInformation("Seeding users...");
 

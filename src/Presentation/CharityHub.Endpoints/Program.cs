@@ -68,7 +68,7 @@ public sealed class Program
 
         var app = builder.Build();
 
-        // await ApplyMigrationsAndSeedData(app);
+        await ApplyMigrationsAndSeedData(app);
 
         ConfigureSwagger(app);
 

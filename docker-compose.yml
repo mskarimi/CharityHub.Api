@@ -1,35 +1,37 @@
 services:
-  charityhub:
+  charityhub.api:
     image: charity-hub
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: CharityHub.Api
-    
-    
+    container_name: charityhub.api
+
     environment:
       - ASPNETCORE_URLS=http://0.0.0.0:80
+
     ports:
       - "8080:80"
+
     healthcheck:
       test: [ "CMD", "curl", "--silent", "--fail", "http://localhost:80/health" ]
       interval: 30s
       retries: 2
       start_period: 5s
-    
+
     # volumes:
     #   - ./keys:/home/app/.aspnet/DataProtection-Keys:rw
+
     deploy:
       resources:
         limits:
           cpus: '0.75'
-          memory: 512M
+          memory: 1000M
+
     restart: unless-stopped
 
-
     networks:
-      - CharityHubNetwork
+      - charityhub-network
 
 networks:
-  CharityHubNetwork:
+  charityhub-network:
     driver: bridge

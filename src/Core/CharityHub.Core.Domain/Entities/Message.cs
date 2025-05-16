@@ -26,7 +26,7 @@ public class Message : BaseEntity
         {
             UserId = userId,
             Content = content.Trim(),
-            Title = content.Trim(),
+            Title = title.Trim(),
             IsSeen = false
         };
     }
