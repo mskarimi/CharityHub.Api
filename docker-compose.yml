@@ -21,6 +21,9 @@ services:
     # volumes:
     #   - ./keys:/home/app/.aspnet/DataProtection-Keys:rw
 
+    volumes:
+      - ./src/Presentation/CharityHub.Endpoints/uploads:/app/uploads
+      
     deploy:
       resources:
         limits:
