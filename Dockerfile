@@ -2,7 +2,8 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
-COPY --from=build /src/src/Presentation/CharityHub.Endpoints/uploads ./uploads
+COPY src/Presentation/CharityHub.Endpoints/uploads ./uploads
+
 
 # Copy solution and project files
 COPY CharityHub.sln ./
